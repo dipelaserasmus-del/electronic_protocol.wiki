@@ -1,0 +1,93 @@
+This page explains how to print the protocol book, the list of attachments, an Excel file of the protocols, and the
+receipt of one protocol.
+
+## The protocol book
+
+![The printing page](https://raw.githubusercontent.com/dipelaserasmus-del/electronic_protocol/master/docs/manual/img/user-print.png)
+
+1. Press your name at the top right, then *Εκτύπωση πρωτοκόλλου*.
+2. The page *Εκτύπωση* opens on the tab *Βιβλίο πρωτοκόλλου*.
+3. Choose which protocols to print. Fill in one or more of:
+   - *Έτος*: the year (it starts with the current year).
+   - *Αριθμοί*: from number, to number.
+   - *Ημερομηνίες παραλαβής*: from date, to date (for example one month).
+4. A green note says how many protocols match and which, for example *118 πρωτόκολλα (έτους 2026).*
+5. Press *Εκτύπωση*. The book opens in a new tab, with the columns of the protocol book.
+6. In the new tab, press *Εκτύπωση* at the top. The page is A4 landscape, with *Σελίδα N από M* at the foot. You can
+   also save it as PDF from the print window of your browser.
+
+If too many protocols match, the note is yellow and says that only the first ones are printed. Print the numbers in
+smaller parts.
+
+If the administrator limits the list for writers and readers, they do not have the printing pages.
+
+## Excel
+
+On the tab *Βιβλίο πρωτοκόλλου*, after you choose the protocols, press *Excel*. An Excel file with the same protocols
+downloads to your computer.
+
+## The attachments printout
+
+1. Press your name, then *Εκτύπωση συνημμένων*. Or open the tab *Συνημμένα αρχεία* on the page *Εκτύπωση*.
+2. Choose the protocols as for the book.
+3. Press *Εκτύπωση*.
+
+The printout lists the protocols that have attachments, and for each file its name or ΑΔΑ, its retention
+(*Διατήρηση*) and the date until which it is kept (*Έως*). Readers do not have this tab.
+
+## The receipt of one protocol
+
+![The receipt](https://raw.githubusercontent.com/dipelaserasmus-del/electronic_protocol/master/docs/manual/img/user-receipt.png)
+
+The receipt (*Απόδειξη*) proves that a document was registered. You can give it to the person who brought the
+document. Readers do not have the receipt.
+
+1. Open the protocol and press *Απόδειξη* (at the right of the number). Or, in the list, press ⋮ on the protocol's
+   row and choose *Απόδειξη*.
+2. The receipt opens in a new tab: *Απόδειξη καταχώρισης στο Ηλ. Πρωτόκολλο*, with the protocol number and the date
+   in large type, the details of the document, a line for the signature (*Ο/Η παραλαβών/ούσα*) and a box for the
+   stamp (*Σφραγίδα*).
+3. Press *Εκτύπωση* at the top. The page is A4 portrait.
+
+## Send the receipt by e-mail
+
+Everyone except readers can send the receipt by e-mail.
+
+- **A new protocol**: in the section *Απόδειξη παραλαβής*, type the address in *Αποστολή απόδειξης στο email*. The
+  receipt is sent when you save.
+- **A saved protocol**: in the section *Απόδειξη παραλαβής με email*, type the address in *Διεύθυνση email* and press
+  *Αποστολή*. The message *Στάλθηκε η απόδειξη* appears. The receipt is made from the saved protocol: if you changed
+  the form and did not save yet, *Αποστολή* first shows what changed and asks; *Αποθήκευση και αποστολή* saves your
+  changes and then sends the receipt with them (the page reloads with *Οι αλλαγές αποθηκεύτηκαν.* and *Στάλθηκε η
+  απόδειξη*); *Ακύρωση* sends nothing. If saving is refused, nothing is sent and the errors show at their fields.
+- **An e-mail from the inbox**: press *Καταχώριση και απόδειξη*. See [Register an e-mail](Register-an-e-mail).
+
+Each receipt sent is noted in the protocol's *Παρατηρήσεις*, for example *03/12/2026 14:26:34 απόδειξη παραλαβής σε
+name@example.gr*, after what the field already holds. On a saved protocol the note appears in the field as soon as
+*Στάλθηκε η απόδειξη* shows; it is already saved, so leaving the page does not ask about it.
+
+One user sends at most 30 receipts an hour with *Αποστολή*; after that the message *Πολλές αποδείξεις σε λίγο χρόνο.
+Δοκιμάστε ξανά αργότερα.* appears. Receipts sent while saving (a new protocol with *Αποστολή απόδειξης στο email*, or
+*Καταχώριση και απόδειξη* in the inbox) are at most 120 an hour per user; after that the protocol is still saved, and
+the notice says *Η απόδειξη παραλαβής δεν στάλθηκε: πολλές αποδείξεις σε λίγο χρόνο. Στείλτε την αργότερα από το
+πρωτόκολλο («Απόδειξη παραλαβής με email» → «Αποστολή»).* Open the protocol later and send it there, in the section
+*Απόδειξη παραλαβής με email*, with *Αποστολή*.
+
+The e-mail looks like the printed receipt: your office's name, the protocol number and date in large type, the
+details of the document, and at the bottom:
+
+- *Ο/Η παραλαβών/ούσα*: the name in the protocol's *Παραλήπτης*, or an empty line when it is empty;
+- *Σφραγίδα*: your office's stamp with this protocol's number and date, when the administrator has set up the stamp
+  (see [The file stamp](The-file-stamp)); otherwise an empty box, as on paper.
+
+![The receipt e-mail](https://raw.githubusercontent.com/dipelaserasmus-del/electronic_protocol/master/docs/manual/img/user-receipt-email.png)
+
+## Print a file with the stamp
+
+To print an attached file with the office stamp, open it with 👁, turn on *Με σφραγίδα* and print it, or download it
+with *Λήψη* and print it. See [Attachments](Attachments).
+
+## See also
+- [Attachments](Attachments)
+- [Search](Search)
+- [The list of protocols](The-list-of-protocols)

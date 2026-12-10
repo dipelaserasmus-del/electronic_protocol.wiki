@@ -1,0 +1,197 @@
+This page explains what the server does by itself, where the logs are, and what to look at from time to time.
+
+## What starts by itself
+
+- **Docker Desktop** starts when a user signs in to Windows (if *Settings → General → Start Docker Desktop when you
+  sign in* is on).
+- **The containers** `app`, `db`, `nginx` and `scheduler` start with Docker Desktop and restart after a crash
+  (`restart: unless-stopped`). A container that you stopped with `docker compose stop` stays stopped until
+  `docker compose start` or `docker compose up -d`.
+- After a power cut or a restart of the PC, the application is back once someone has signed in to Windows and Docker
+  Desktop has started (one or two minutes).
+
+To see the state:
+
+```bash
+cd ~/electronic_protocol
+docker compose ps
+```
+
+All four must be *running* (`db` also *healthy*).
+
+## What runs once a day by itself
+
+The container `scheduler` runs the application's timed jobs (Laravel's scheduler, checked every minute). The daily
+clean-up runs at midnight, and once an hour after that until it has run that day, but never during the
+[working hours](Settings#working-hours) (*Ρυθμίσεις → Αντίγραφα ασφαλείας → Ωράριο λειτουργίας*, by default
+Monday to Friday 07:00–17:00, and the hour before). As a second way in, the **first page that a signed-in user opens
+outside the working hours** starts it too, after the page has been sent (the user does not wait). It does three things:
+
+1. Deletes for good the **protocols** that have been in the trash longer than *Ρυθμίσεις → Κάδος* allows, with their
+   files.
+2. Deletes for good the **attachments** that have been in the trash that long (default 30 days; 0 = keep them until
+   an administrator empties the trash).
+3. Removes the **history entries** (*Ιστορικό ενεργειών*) older than `AUDIT_KEEP_DAYS` (empty or 0 = keep
+   everything).
+
+It runs only once per day, even if many users sign in at the same moment. If the server was off, it runs at the first
+hour outside the working hours once it is on again. What it deletes is written in the history as an automatic action.
+
+You can also run the same work by hand: see [Command-line tools](Command-line-tools) (`attachments:purge-trash`, `audit:purge`).
+
+**The daily backup** (when an administrator has turned it on in *Ρυθμίσεις → Αντίγραφα ασφαλείας*) is made by the
+`scheduler` container at the chosen time or, if the PC was off then, when it is on again, but not during the working
+hours (then when they end). Only that container makes
+it: if it is stopped, no backup is made and the administrators see a yellow message after two hours. See
+[Backups and restore](Backups-and-restore#the-daily-backup-in-the-application). The full backups of
+*Διαχείριση → Αντίγραφα ασφαλείας* are made by the same container at the time set in *Ρυθμίσεις → Αντίγραφα
+ασφαλείας* (*Προγραμματισμένο πλήρες αντίγραφο*, outside the working hours), or when an administrator clicks
+*Πλήρες αντίγραφο τώρα*.
+
+## The logs
+
+| Log | Where | How to read it |
+|---|---|---|
+| The application's errors and warnings | `storage/logs` | *Διαχείριση → Αρχεία καταγραφής* in the browser (one day at a time, filters, search), or the files |
+| PHP and the start of the `app` container | the container's output (5 × 10 MB, [kept](#how-long-the-logs-are-kept)) | `docker compose logs app` |
+| Each request to the web server | the `nginx` container's output | `docker compose logs nginx` |
+| MySQL | the `db` container's output | `docker compose logs db` |
+| Slow database queries (over 1 second) | `/var/lib/mysql/slow.log` in the `db` container | `docker compose exec db tail -n 50 /var/lib/mysql/slow.log` |
+
+The application's log files: one file per day, `storage/logs/laravel-2026-11-29.log` (`LOG_CHANNEL=daily`, the
+templates' value; the older value `stack` now writes the same daily files).
+
+### How long the logs are kept
+
+The application's log is kept for **30 days** (`LOG_DAILY_DAYS=30`), then deleted by itself:
+
+- A day's file is deleted when it is more than 30 days old: by the logging itself when a new day starts, and by the
+  `scheduler` container every night at 03:17 (`php artisan logs:prune`), which also catches the days the first way
+  misses.
+- An old single `storage/logs/laravel.log` (from the `stack` setting of earlier versions) is deleted by the same
+  nightly job once nothing has been written to it for 30 days.
+- Nothing else in `storage/logs` is touched.
+- Each day's file is created readable and writable for every process (`0666`), so a command run as `root`
+  (`docker compose exec app php artisan …`, `ops.sh`) that writes the day's first line does not lock the web server
+  and the `scheduler` out of the log for the rest of that day.
+
+Why 30 days: long enough to look up a *Κωδικός σφάλματος* that a user reports a few weeks later, and short enough
+that the log, which holds user numbers, addresses of pages and the subjects of e-mails, is not kept longer than it is
+useful. To keep more or fewer days, change `LOG_DAILY_DAYS` in `.env` and restart the `app` and `scheduler`
+containers. Keep `LOG_LEVEL=warning`: `debug` writes much more.
+
+The containers' own output (`docker compose logs app`, `nginx`, `db`, `scheduler`: for example nginx's line for every
+page visited) is kept by Docker, not by the application: each container keeps at most **5 files of 10 MB**, and the
+oldest goes first (`logging` in `docker-compose.yml`). How many days that is depends on how busy the server is; with
+a few users it is weeks. The limit applies to a container when it is created again, which `docker compose up -d`
+does by itself after an update that changes `docker-compose.yml`.
+
+The other records have their own rules: the history of actions keeps its entries for `AUDIT_KEEP_DAYS` (below); the
+database's slow-query log (`/var/lib/mysql/slow.log`) is small and is not part of this policy.
+
+### Timed jobs paused after an update
+
+If the code is newer than the database (an update whose `migrate --force` has not run yet), or the database cannot
+be reached, the `scheduler` container does not run the jobs that use the database: the backups, the archive of old
+years, the clean-ups. Once an hour it writes one warning to the log, *Scheduled jobs skipped: migrations pending* (or
+*database unavailable*), and *Αντίγραφα ασφαλείας* and *Παλαιά έτη (ΑΡΙΑΔΝΗ)* say «Οι προγραμματισμένες εργασίες
+έχουν σταματήσει προσωρινά». In the first minute after `migrate --force` the jobs run again by themselves and the
+notice goes. Run the missing step ([Updates](Updates)); nothing else is needed.
+
+To follow the newest log lines in the Ubuntu window:
+
+```bash
+cd ~/electronic_protocol
+tail -f storage/logs/laravel-$(date +%Y-%m-%d).log
+```
+
+Press *Ctrl+C* to stop. To see the last lines of a container's output: `docker compose logs --tail 100 app`.
+
+## The history of actions
+
+*Διαχείριση → Ιστορικό ενεργειών* records who did what and when: protocols, attachments, assignments, folders,
+users, settings, sign-ins, downloads. Nothing in it can be changed or deleted from the application. Old entries
+leave only through `AUDIT_KEEP_DAYS` in `.env`, for example `AUDIT_KEEP_DAYS=1825` for five years. Restart after you
+change it: `docker compose restart app`.
+
+## Disk space
+
+The data is in two virtual disks, each one file on a Windows drive: Ubuntu's (the code and the files) and Docker's (the
+images and the database). Both are on `C:` unless Ubuntu's was moved to a larger drive
+([Keep the data on another drive](Keep-the-data-on-another-drive)); `./ops.sh status` says where Ubuntu's is and shows every
+drive's free space.
+
+Look from time to time:
+
+```bash
+df -h /mnt/c             # the real free space of C: (and /mnt/d … for the backups' drive)
+df -h ~                  # NOT C:'s free space: Ubuntu's virtual disk shows its maximum size (1 TB)
+du -sh ~/electronic_protocol/storage/app/arxeio      # the attachment files and backups
+du -sh ~/electronic_protocol/storage/app/arxeio/backups
+du -sh ~/electronic_protocol/storage/logs
+docker system df         # images, containers and the database volume
+```
+
+To free space:
+
+- **`./ops.sh cleanup`** (P10): deletes what piles up outside the application. It lists each item with its size and
+  asks `yes` first; details in [The `ops.sh` tool](ops-sh-–-the-system-operators-tool#cleanup-what-piles-up):
+  - the backups made before changes (`~/protocol-backups/before-update-…`, `before-restore-…`, …), all but the newest
+    3 (`--keep 5` keeps more); your own `./ops.sh backup` folders (`protocol-backup-…`) are never touched;
+  - `storage/app-before-restore-…` (the files as they were before a restore) and `.env.before-backup-key-…`, once a
+    week old;
+  - `local-data/server-files` (the old server's files copied in by the move), once a month old;
+  - Docker's unused images, and its build cache unused for 30 days.
+- Delete old backups in *Διαχείριση → Αντίγραφα ασφαλείας*, after they have been copied off the PC; the daily ones go
+  by themselves after the days set in *Ρυθμίσεις → Αντίγραφα ασφαλείας*, the scheduled full ones by their tiers.
+- Space freed inside Ubuntu does not go back to the Windows drive by itself: a virtual disk only grows. After a large
+  clean-up, compact it with the script `tools\windows\compact-wsl-disks.ps1`, the application stopped
+  ([how](Keep-the-data-on-another-drive#free-space-and-getting-it-back)). Keeping the backups on another drive
+  (`OFFSITE_BACKUP_DIR`) avoids most of this.
+- Empty the trash, or shorten *Ρυθμίσεις → Κάδος* (see the [administrator manual](Administrators-manual)).
+- The logs go by themselves after 30 days ([How long the logs are kept](#how-long-the-logs-are-kept)).
+- Old images after updates: `./ops.sh update` removes the one a rebuild replaced, `./ops.sh cleanup` the rest and the
+  old build cache (by hand: `docker image prune -f`, `docker builder prune -f`).
+- Never remove volumes (`docker volume prune`, `docker compose down -v`): the database is a volume.
+
+Also keep free space on `C:` in Windows (*Settings → System → Storage*).
+
+### MySQL's binary logs
+
+MySQL runs **without binary logs** (Z27, `skip-log-bin` in `docker/mysql/my.cnf`). Before, it kept a copy of every
+change to the database for 30 days (files `binlog.000001`, `binlog.000002`, … in its volume): nothing used them (the
+backups are dumps, there is no second database server), and a restore or the monthly test restore wrote one more
+copy of the whole database there. A server that ran an older version still has those files; they are no longer
+written, and MySQL does not delete them. Once, after the update that brought Z27 (the restart makes MySQL read the
+new setting: `./ops.sh update` does not restart the database; outside office hours, the application is unavailable
+for a few seconds):
+
+```bash
+cd ~/electronic_protocol
+docker compose restart db
+docker compose exec db sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -N -e "SELECT @@log_bin" 2>/dev/null'   # 0: off
+docker compose exec db sh -c 'du -ch /var/lib/mysql/binlog.* 2>/dev/null | tail -1'                     # their size
+docker compose exec db sh -c 'rm -f /var/lib/mysql/binlog.[0-9]* /var/lib/mysql/binlog.index'
+```
+
+Delete them only when the `SELECT @@log_bin` line prints `0` (if it prints an error, MySQL is still starting: wait a few
+seconds and run it again). A new installation never has them.
+
+## A short weekly routine
+
+1. `docker compose ps`: four containers *running* (`app`, `db`, `nginx`, `scheduler`).
+2. *Διαχείριση → Αρχεία καταγραφής*: any errors (red) of the week?
+3. The week's backup e-mails all say *ολοκληρώθηκε* (a test restore's: *εντάξει*), or *Διαχείριση → Αντίγραφα
+   ασφαλείας* shows a green row for each day's daily backup and each scheduled full backup, and the last test restore
+   *Εντάξει*. If
+   *Προγραμματισμένο πλήρες αντίγραφο* is off, make one there with *Πλήρες αντίγραφο τώρα*. Then `./ops.sh backup`
+   onto a disk off the PC ([Backups and restore](Backups-and-restore)).
+4. `./ops.sh status`: enough free space on every drive under *Free space* (or `df -h /mnt/c /mnt/d`; not `df -h ~`,
+   which shows Ubuntu's virtual disk at its maximum size).
+
+## See also
+
+- [Backups and restore](Backups-and-restore)
+- [Command-line tools](Command-line-tools)
+- [Troubleshooting](Troubleshooting)
+- [Administrator manual](Administrators-manual)

@@ -1,0 +1,1 @@
+Παράγεται από το [`docs/manual`](https://github.com/dipelaserasmus-del/electronic_protocol/tree/master/docs/manual): οι αλλαγές γίνονται εκεί, όχι εδώ. · Generated from [`docs/manual`](https://github.com/dipelaserasmus-del/electronic_protocol/tree/master/docs/manual): change it there, not here.
