@@ -39,7 +39,8 @@ Each user's choice is kept with the user's account. Users who never touched the 
 [Settings](Settings).
 
 In the preview window, a user can also move the stamp on one file when it hides something (top left, centre, right),
-and choose a see-through or a white stamp for that file. This applies to that file only, for everyone.
+and choose a see-through or a white stamp for that file. This applies to that file only, for everyone; readers
+(*Αναγνώστης*) cannot do it.
 
 ## Design the stamp
 
