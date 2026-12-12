@@ -215,6 +215,7 @@ The three e-mail sections are explained, with the tasks they serve, in [Inbox an
 | *Εισερχόμενα* | *Καταχώριση χωρίς αναμονή του διακομιστή email*: an e-mail is registered at once and moved to its folder later, when the mail server answers. See [Inbox and e-mail](Inbox-and-e-mail). | Off |
 | *Ειδοποιήσεις* | *Αποστολή email σε όποιον ανατίθεται πρωτόκολλο* | Off |
 | *Ειδοποιήσεις* | *Αποστολή απόδειξης για κάθε e-mail που καταχωρίζεται* | Off |
+| *Ειδοποιήσεις* | *Αυτόματη αποστολή αργότερα, για τις αποδείξεις που δεν στάλθηκαν*: a receipt is sent by itself once the outgoing mail server answers. See [Inbox and e-mail](Inbox-and-e-mail). | Off |
 
 ## Settings that are not on this page
 
