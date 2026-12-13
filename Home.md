@@ -7,4 +7,6 @@
 | Διαχειριστές · Administrators | [Εγχειρίδιο διαχειριστή](Εγχειρίδιο-διαχειριστή) | [Administrators manual](Administrators-manual) |
 | Διακομιστής · System operators | [Εγχειρίδιο διακομιστή](Εγχειρίδιο-διακομιστή) | [System operators manual](System-operators-manual) |
 
-Οι σελίδες παράγονται από τον φάκελο `docs/manual` του αποθετηρίου: διορθώσεις γίνονται εκεί. The pages are generated from the repository's `docs/manual` folder: make changes there.
+**Το έργο · The project:** [Σελίδες για το έργο Pages about the project](Σελίδες-για-το-έργο-Pages-about-the-project)
+
+Οι σελίδες παράγονται από τον φάκελο `docs/manual` (και `docs/wiki`) του αποθετηρίου: διορθώσεις γίνονται εκεί. The pages are generated from the repository's `docs/manual` (and `docs/wiki`) folders: make changes there.
