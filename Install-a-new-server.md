@@ -156,7 +156,8 @@ How registration works:
   already given). Keep a copy of `.env` in a safe place (the application's backups do not hold it), and plan copies off
   the PC: [Backups and restore](Backups-and-restore).
 - After a restart of Windows, someone must sign in to Windows: Docker Desktop starts at sign-in, and then the
-  containers start by themselves.
+  containers start by themselves. Or let Windows sign in by itself and lock the screen at once
+  ([Signing in by itself, then locking the screen](Daily-operation#signing-in-by-itself)).
 
 ## See also
 
