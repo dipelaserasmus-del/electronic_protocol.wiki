@@ -28,6 +28,7 @@ application (*Διαχείριση*: users, settings, backups, logs) are in the 
 | What does `./ops.sh` do, command by command, and what do its messages mean? | [The `ops.sh` tool](ops-sh-–-the-system-operators-tool) |
 | Which command-line tools are there, and how are they used? | [Command-line tools](Command-line-tools) |
 | How do I install a new version of the application, or go back if it went wrong? | [Updates](Updates) (`./ops.sh update`, `./ops.sh update --back`) |
+| How do I open the server's terminal from another computer (SSH), and copy files to it? | [Remote terminal (SSH)](Remote-terminal-–-SSH) (Windows' OpenSSH server, a key, Ubuntu as the shell) |
 | Something does not work. | [Troubleshooting](Troubleshooting) |
 
 ## What the server is made of
@@ -107,6 +108,7 @@ docker compose ps
 12. [Security](Security): what the application does by itself and what the operator must do.
 13. [The archive of old years](The-archive-of-old-years): the folder of the year packages (`ARCHIVE_DIR`), checking a package from the command line, ΑΡΙΑΔΝΗ and its address (also the address the server uses for the search), years moved to the archive and restores, the second copy.
 14. [Where to put the data: an example](Where-to-put-the-data-–-an-example-with-an-SSD-and-an-HDD): one server with an SSD and an HDD, four layouts compared (speed, backups, a failing drive), the one chosen and why, a checklist.
+15. [Remote terminal (SSH)](Remote-terminal-–-SSH): the server's Ubuntu terminal from another computer: Windows' OpenSSH server, keys, copying files, what works differently, from outside the office.
 
 ## See also
 
