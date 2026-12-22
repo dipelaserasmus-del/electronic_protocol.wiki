@@ -25,7 +25,7 @@ from outside the application (a new PC, a backup the page cannot read). They are
 1. Click your name at the top right of any page. The user menu opens.
 2. The menu has three groups:
    - *Διαχείριση*: *Ρυθμίσεις*, *Χρήστες*, *Αντίγραφα ασφαλείας*, *Παλαιά έτη (ΑΡΙΑΔΝΗ)*, *Αρχεία καταγραφής* and
-     *Ιστορικό ενεργειών*.
+     *Ιστορικό ενεργειών*; also *Επαφές*, if [contacts](Contacts-and-groups) are turned on.
    - *Φάκελοι και αρχεία*: *Φάκελοι και διατήρηση*, *Έλεγχοι πρωτοκόλλου*, *Εκκαθάριση* and *Κάδος*.
    - *Εκτύπωση*: *Εκτύπωση πρωτοκόλλου* and *Εκτύπωση συνημμένων* (see the user manual).
 3. Click the page that you want.
@@ -60,6 +60,7 @@ The logo and banner, the suggested folder, the senders' names and the stamp are 
 14. [Logo and banner](Logo-and-banner): your office's logo on every page and its banner on the first page.
 15. [Old years (ΑΡΙΑΔΝΗ)](Old-years-–-ΑΡΙΑΔΝΗ-–-Administrator): write a closed year as a package for the read-only archive; open it with no
     application; detach an old year in two steps (lock and hide, then remove for good), *Επαναφορά*, *Συνέχεια*.
+16. [Contacts and groups](Contacts-and-groups): schools, departments and people in groups. Optional, off until you turn it on.
 
 ## The first days after installation
 
