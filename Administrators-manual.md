@@ -36,8 +36,8 @@ At the bottom of the same menu, administrators open all three manuals, each in a
 Only administrators see the *Διαχείριση* group and *Εκκαθάριση*. Other users see *Φάκελοι και διατήρηση* too,
 but they cannot change it.
 
-The logo and banner, the suggested folder and the stamp are sections of *Ρυθμίσεις*: *Λογότυπο και banner*,
-*Προτεινόμενος φάκελος* and *Έντυπη σφραγίδα*.
+The logo and banner, the suggested folder, the senders' names and the stamp are sections of *Ρυθμίσεις*:
+*Λογότυπο και banner*, *Προτεινόμενος φάκελος*, *Ονομασίες αποστολέων* and *Έντυπη σφραγίδα*.
 
 ![The user menu of an administrator, with the Διαχείριση group](https://raw.githubusercontent.com/dipelaserasmus-del/electronic_protocol/master/docs/manual/img/admin-menu.png)
 
@@ -56,8 +56,9 @@ The logo and banner, the suggested folder and the stamp are sections of *Ρυθ�
 11. [Inbox and e-mail](Inbox-and-e-mail): the mail account of the Inbox, who registers e-mails, receipts and
     notifications.
 12. [Suggested folder](Suggested-folder): learn from the registered protocols which folder to suggest.
-13. [Logo and banner](Logo-and-banner): your office's logo on every page and its banner on the first page.
-14. [Old years (ΑΡΙΑΔΝΗ)](Old-years-–-ΑΡΙΑΔΝΗ-–-Administrator): write a closed year as a package for the read-only archive; open it with no
+13. [Senders' names](Senders-names): the proper names of senders (for example schools), for *Αρχή έκδοσης* and the search.
+14. [Logo and banner](Logo-and-banner): your office's logo on every page and its banner on the first page.
+15. [Old years (ΑΡΙΑΔΝΗ)](Old-years-–-ΑΡΙΑΔΝΗ-–-Administrator): write a closed year as a package for the read-only archive; open it with no
     application; detach an old year in two steps (lock and hide, then remove for good), *Επαναφορά*, *Συνέχεια*.
 
 ## The first days after installation

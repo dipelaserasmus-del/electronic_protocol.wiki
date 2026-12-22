@@ -93,6 +93,10 @@ recent protocols that this user may see.
 
 Under these settings, in the same section: the state, *Εκμάθηση* and *Κανόνες*. See [Suggested folder](Suggested-folder).
 
+## Πρωτόκολλο → Ονομασίες αποστολέων
+
+No settings: the list of senders with their proper names. See [Senders' names](Senders-names).
+
 ## Πρωτόκολλο → Δικαιώματα
 
 | Setting | What it does | Default |
