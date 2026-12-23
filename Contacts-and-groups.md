@@ -36,6 +36,8 @@ the contacts that are in no group.
 2. Tick the contacts. The search box above them makes the list shorter; what you have ticked stays ticked. The number of members is shown.
 3. Click *Αποθήκευση*.
 
+The *Υπεύθυνος Πρωτοκόλλου* can also make a group, from the recipients chosen for an e-mail ([how](Forward-an-e-mail#choose-who-gets-it)).
+
 A contact can be in many groups. If you delete a group, its contacts stay.
 
 ## Many contacts at once
