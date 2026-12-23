@@ -39,6 +39,7 @@ the administrator manual):
   - *Φάκελοι και διατήρηση*: the list of folder codes, their descriptions and how long their files are kept. Only
     administrators can change it.
   - *Έλεγχοι πρωτοκόλλου*: see [Protocol checks](Protocol-checks-–-User). Not for readers.
+  - *Προωθήσεις*: the e-mails that were sent on to others, if [forwarding](Forward-an-e-mail) is turned on. For the *Υπεύθυνος Πρωτοκόλλου* and administrators.
   - *Κάδος*: the protocols you registered that were deleted, and the files you removed. See [The trash](The-trash-–-User). Not for readers.
 - *Εκτύπωση*: *Εκτύπωση πρωτοκόλλου* and *Εκτύπωση συνημμένων*. See [Printing](Printing). If the administrator
   limits the list for writers and readers, these do not appear for them.

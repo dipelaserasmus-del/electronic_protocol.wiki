@@ -38,22 +38,23 @@ Daily work:
 5. [Edit, copy or delete a protocol](Edit,-copy-or-delete-a-protocol): changing a saved protocol, time limits, «Αντιγραφή ως νέο».
 6. [Attachments](Attachments): adding files, previewing them, the stamp, renaming and removing files.
 7. [Register an e-mail](Register-an-e-mail): dragged from your mail program onto a new protocol (the usual way for writers), or from the *Εισερχόμενα* page.
-8. [Assignments](Assignments): assigning protocols, finding your assignments, marking them as done.
+8. [Forward an e-mail](Forward-an-e-mail): to schools, departments or colleagues, with or without registering it. For the *Υπεύθυνος Πρωτοκόλλου* and administrators, if it is turned on.
+9. [Assignments](Assignments): assigning protocols, finding your assignments, marking them as done.
 
 Finding and checking:
 
-9. [Search](Search): the search box, the search words, the advanced search, what ΑΡΙΑΔΝΗ finds in the old years, the pending check.
-10. [Printing](Printing): the protocol book, the attachments printout, Excel, the receipt.
-11. [Protocol checks](Protocol-checks-–-User): missing numbers, wrong dates, possible duplicates and more.
-12. [The trash](The-trash-–-User): what happens to a deleted protocol or file and how to get it back.
+10. [Search](Search): the search box, the search words, the advanced search, what ΑΡΙΑΔΝΗ finds in the old years, the pending check.
+11. [Printing](Printing): the protocol book, the attachments printout, Excel, the receipt.
+12. [Protocol checks](Protocol-checks-–-User): missing numbers, wrong dates, possible duplicates and more.
+13. [The trash](The-trash-–-User): what happens to a deleted protocol or file and how to get it back.
 
 Your own tools:
 
-13. [Your notepad](Your-notepad): private notes and to-do lists on every page.
+14. [Your notepad](Your-notepad): private notes and to-do lists on every page.
 
 The old years:
 
-14. [Old years: ΑΡΙΑΔΝΗ](Old-years-–-ΑΡΙΑΔΝΗ-–-User): where the years that left the application are, and how to read them.
+15. [Old years: ΑΡΙΑΔΝΗ](Old-years-–-ΑΡΙΑΔΝΗ-–-User): where the years that left the application are, and how to read them.
 
 ## See also
 - [Administrator manual](Administrators-manual)
